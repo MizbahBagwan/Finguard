@@ -1,0 +1,3 @@
+
+[tool.vercel]
+entrypoint = "Finguard.app.main:app"
