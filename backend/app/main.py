@@ -336,10 +336,9 @@ class Transaction(BaseModel):
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     return templates.TemplateResponse(
-        "landing.html",
-        {
-            "request": request
-        }
+        request=request,
+        name="landing.html",
+        context={"request": request}
     )
 
 # =====================================================
@@ -926,18 +925,15 @@ async def add_transaction(
 
 
         return templates.TemplateResponse(
-
-            "add_transaction.html",
-
-            {
-                "request": request,
-                "active_page": "transactions",
-                "error": f"Transaction Failed: {str(e)}"
-            },
-
-            status_code=500
-
-        )
+    request=request,
+    name="add_transaction.html",
+    context={
+        "request": request,
+        "active_page": "transactions",
+        "error": "Transaction ID already exists."
+    },
+    status_code=400
+)
 
 
 
