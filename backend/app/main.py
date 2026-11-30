@@ -348,12 +348,11 @@ async def home(request: Request):
 
 @app.get("/login", response_class=HTMLResponse)
 async def login_page(request: Request):
-    return templates.TemplateResponse(
-        "login.html",
-        {
-            "request": request
-        }
-    )
+   return templates.TemplateResponse(
+    request=request,
+    name="landing.html",
+    context={"request": request}
+))
 
 
 # =====================================================
